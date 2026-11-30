@@ -2399,8 +2399,8 @@ export async function composeHandoffDraftContent(opts: {
     ['emaenza@archive.com', 'ethanmaenza@archive.com'].includes(mailbox.emailAddress.toLowerCase());
   if (isEthanMailbox) {
     const firstName = opts.candidateName.split(/\s+/)[0] ?? opts.candidateName;
-    const calendlyLine = 'Please go ahead and book time here. https://calendly.com/ethan-maenza/interest-call';
-    const loopInLine = `Looping in ${ccName} in case you have any questions ahead of the call.`;
+    const calendlyLine = 'You can book time here: https://calendly.com/ethan-maenza/interest-call';
+    const loopInLine = `Looping in @${ccName} in case you have any questions ahead of the call.`;
     const subject = /^re:/i.test(opts.threadSubject)
       ? stripHeaderBreaks(opts.threadSubject)
       : `Re: ${stripHeaderBreaks(opts.threadSubject)}`;
@@ -2412,7 +2412,7 @@ export async function composeHandoffDraftContent(opts: {
     const bodyHtml =
       `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:14px;line-height:1.5;color:#1a1a1a">` +
       `<p style="margin:0 0 14px 0">Hey ${escapeHtml(firstName)},</p>` +
-      `<p style="margin:0 0 14px 0">Glad to hear you&rsquo;re interested. Please go ahead and book time here. <a href="https://calendly.com/ethan-maenza/interest-call">https://calendly.com/ethan-maenza/interest-call</a></p>` +
+      `<p style="margin:0 0 14px 0">Glad to hear you&rsquo;re interested. You can book time here: <a href="https://calendly.com/ethan-maenza/interest-call">https://calendly.com/ethan-maenza/interest-call</a></p>` +
       `<p style="margin:0 0 14px 0">${escapeHtml(loopInLine)}</p>` +
       `<p style="margin:0 0 6px 0">Best,</p>` +
       sigHtmlBlock +
